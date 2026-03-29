@@ -316,7 +316,7 @@ const loadReport = async () => {
   error.value = null
 
   try {
-    const response = await pmuApi.getBettingReport(selectedDate.value)
+    const response = await pmuApi.generateReport(selectedDate.value)
     report.value = response.data
   } catch (err) {
     error.value = err.message || 'Erreur lors du chargement du rapport'

@@ -68,7 +68,17 @@ function getDefaultErrorMessage(status) {
   }
 }
 
+/**
+ * Get Authorization header for authenticated requests
+ * @returns {Object}
+ */
+export function getAuthHeaders() {
+  const token = localStorage.getItem('pmu_token')
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
+
 export default {
   fetchWithTimeout,
-  fetchJson
+  fetchJson,
+  getAuthHeaders
 };

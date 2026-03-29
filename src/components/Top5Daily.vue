@@ -66,10 +66,10 @@
 
     <!-- Empty State - FIX: Safe access with optional chaining -->
     <div v-else-if="topBets && (!topBets.top_bets || topBets.top_bets.length === 0)" class="empty-state">
-      <div class="empty-icon">?</div>
-      <h2>Aucun value bet trouvé</h2>
-      <p>Aucune course avec des value bets n'a été trouvée pour cette date.</p>
-      <p class="hint">Astuce: Essayez une autre date ou lancez <code>php artisan pmu:fetch</code></p>
+      <div class="empty-icon">⏳</div>
+      <h2>Cotes non disponibles</h2>
+      <p>Les paris du jour n'ont pas encore été calculés.</p>
+      <p class="hint">Réessayez après 10h ou lancez <code>php artisan pmu:fetch</code> pour forcer le chargement.</p>
     </div>
 
     <!-- Content - FIX: Additional safety checks -->
@@ -270,6 +270,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { useDailyBets } from '../composables/useDailyBets';
 import { pmuApi } from '../services/pmuApi';
+import { getAuthHeaders } from '../utils/fetch';
 
 const { topBets, loading, error, fetchTopBets } = useDailyBets();
 
@@ -314,7 +315,10 @@ const addManualBet = async (bet) => {
   try {
     const response = await fetch('/api/pmu/betting/manual-bets', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders()
+      },
       body: JSON.stringify({
         bet_date: selectedDate.value,
         horse_id: bet.horse_id,
@@ -356,7 +360,8 @@ const deleteManualBet = async (betId) => {
 
   try {
     const response = await fetch(`/api/pmu/betting/manual-bets/${betId}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: getAuthHeaders()
     });
 
     if (!response.ok) throw new Error('Erreur lors de la suppression');

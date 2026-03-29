@@ -116,6 +116,7 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { getAuthHeaders } from '../utils/fetch'
 
 const props = defineProps({
   firstBet: {
@@ -301,7 +302,8 @@ const submitCombinaison = async () => {
     const response = await fetch('/api/pmu/betting/manual-combinations', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        ...getAuthHeaders()
       },
       body: JSON.stringify(payload)
     })

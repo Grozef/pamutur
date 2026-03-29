@@ -221,6 +221,7 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
+import { getAuthHeaders } from '../utils/fetch'
 
 const selectedDate = ref(new Date().toISOString().split('T')[0])
 const combinations = ref([])
@@ -343,7 +344,8 @@ const submitCombination = async () => {
     const response = await fetch('/api/pmu/betting/manual-combinations', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        ...getAuthHeaders()
       },
       body: JSON.stringify(payload)
     })
@@ -372,7 +374,8 @@ const deleteCombination = async (id) => {
 
   try {
     const response = await fetch(`/api/pmu/betting/manual-combinations/${id}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: getAuthHeaders()
     })
 
     const data = await response.json()

@@ -242,6 +242,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { pmuApi } from '../services/pmuApi'
 import CombinaisonModal from './CombinaisonModal.vue'
+import { getAuthHeaders } from '../utils/fetch'
 
 const selectedDate = ref(new Date().toISOString().split('T')[0])
 const loading = ref(false)
@@ -344,7 +345,8 @@ const clearBets = async () => {
 
   try {
     await fetch(`/api/pmu/betting/clear?date=${selectedDate.value}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: getAuthHeaders()
     })
 
     await loadStoredBets()

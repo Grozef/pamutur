@@ -213,6 +213,7 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { getAuthHeaders } from '../utils/fetch'
 
 const form = ref({
   bet_date: new Date().toISOString().split('T')[0],
@@ -305,7 +306,7 @@ const addBet = async () => {
   try {
     const response = await fetch('/api/pmu/betting/kelly-bets', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
       body: JSON.stringify({
         ...form.value,
         probability: form.value.probability / 100, // Convert to decimal

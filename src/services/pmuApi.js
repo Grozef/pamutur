@@ -7,6 +7,7 @@
  */
 
 import axios from 'axios'
+import { useAuthStore } from '../stores/auth'
 
 // Configure axios instance
 const apiClient = axios.create({
@@ -17,10 +18,26 @@ const apiClient = axios.create({
   }
 })
 
+// Inject Bearer token on POST/DELETE requests
+apiClient.interceptors.request.use(config => {
+  if (['post', 'delete'].includes(config.method)) {
+    const token = localStorage.getItem('pmu_token')
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
+  }
+  return config
+})
+
 // Add response interceptor for error handling
 apiClient.interceptors.response.use(
   response => response.data,
   error => {
+    if (error.response?.status === 401) {
+      const auth = useAuthStore()
+      auth.token = null
+      localStorage.removeItem('pmu_token')
+    }
     console.error('API Error:', error.response?.data || error.message)
     return Promise.reject(error.response?.data || error)
   }

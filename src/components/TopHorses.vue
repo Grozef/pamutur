@@ -221,6 +221,7 @@
 import { ref, onMounted, computed } from 'vue'
 import { pmuApi } from '../services/pmuApi'
 import CombinaisonModal from './CombinaisonModal.vue'
+import { getAuthHeaders } from '../utils/fetch'
 
 const races = ref([])
 const allPredictions = ref([])
@@ -358,7 +359,10 @@ async function addManualBet(horse) {
   try {
     const response = await fetch('/api/pmu/betting/manual-bets', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders()
+      },
       body: JSON.stringify({
         bet_date: selectedDate.value,
         horse_id: horse.horse_id,
@@ -397,7 +401,8 @@ async function deleteManualBet(betId) {
 
   try {
     const response = await fetch(`/api/pmu/betting/manual-bets/${betId}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: getAuthHeaders()
     })
 
     if (!response.ok) throw new Error('Erreur')
