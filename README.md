@@ -1,66 +1,45 @@
 # par_mutuel_urbain
 
-This template should help get you started developing with Vue 3 in Vite.
+Client Vue 3 d'une API de paris hippiques simules. L'interface consomme un backend expose
+sous `/api/pmu` et sert a construire, suivre et resoudre des paris sans argent reel.
 
-## Recommended IDE Setup
+## Fonctionnalites
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Value bets** (`composables/useValueBets.js`) : paris a valeur pour une course, bankroll parametrable
+- **Combinaisons** (`ManualCombinations.vue`, `CombinaisonModal.vue`, `useCombinations.js`)
+- **Mises de Kelly** (`ManualKellyBets.vue`)
+- **Paris quotidiens** (`useDailyBets.js`, `Top5Daily.vue`)
+- **Courses et chevaux** (`PMURaces.vue`, `TopHorses.vue`, `usePMU.js`)
+- **Suivi** (`StoreBets.vue`, `StoredBetsViewer.vue`, `BettingReport.vue`)
+- **Authentification** (`LoginModal.vue`, `stores/auth.js`)
 
-## Recommended Browser Setup
+## API consommee
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+`src/services/pmuApi.js` appelle, sous le prefixe `/api/pmu` :
+`/betting/value-bets`, `/betting/combinations`, `/betting/kelly-bets`,
+`/betting/manual-bets`, `/betting/manual-bets-summary`, `/betting/manual-combinations`,
+`/betting/daily-bets`, `/betting/race-results`, `/betting/fetch-results`,
+`/betting/process-predictions`, `/betting/generate-report`, `/betting/clear`,
+`/races/resolve-id`.
 
-## Customize configuration
+Le backend n'est pas dans ce depot.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Stack
 
-## Project Setup
+Vue 3 (Composition API), Pinia, Vite. Tests unitaires Vitest, tests end-to-end Cypress,
+ESLint et Prettier. `proxy-server.js` sert de proxy de developpement vers l'API.
+
+## Lancer
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Run End-to-End Tests with [Cypress](https://www.cypress.io/)
-
-```sh
-npm run test:e2e:dev
-```
-
-This runs the end-to-end tests against the Vite development server.
-It is much faster than the production build.
-
-But it's still recommended to test the production build with `test:e2e` before deploying (e.g. in CI environments):
-
-```sh
-npm run build
-npm run test:e2e
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+| Commande | Effet |
+|---|---|
+| `npm run build` | Bundle de production |
+| `npm run test:unit` | Vitest |
+| `npm run test:e2e` | Cypress sur le build de preview |
+| `npm run test:e2e:dev` | Cypress en mode interactif |
+| `npm run lint` | ESLint avec correction |
